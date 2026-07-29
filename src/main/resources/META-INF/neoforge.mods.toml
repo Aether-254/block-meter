@@ -3,27 +3,27 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="compass_overlay"
+modId="block_meter"
 version="${version}"
-displayName="Compass Overlay"
+displayName="Block Meter"
 authors="Aether_254"
-description='''Shows the player's cardinal heading and yaw while a compass is present in the inventory.'''
+description='''Shows how many matching blocks the player has while holding a block item.'''
 
-[[dependencies.compass_overlay]]
+[[dependencies.block_meter]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.219,)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.block_meter]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.block_meter]]
 modId="cloth_config"
 type="required"
 versionRange="[15.0.140,)"

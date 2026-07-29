@@ -1,4 +1,4 @@
-package awa.Aether_254.compass_overlay;
+package awa.Aether_254.block_meter;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,12 +7,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.neoforged.fml.loading.FMLPaths;
 
-public final class CompassOverlayConfig {
+public final class BlockMeterConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("compass_overlay.json");
+    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("block_meter.json");
     private static Data data = new Data();
 
-    private CompassOverlayConfig() {
+    private BlockMeterConfig() {
     }
 
     public static Data get() {
@@ -32,8 +32,8 @@ public final class CompassOverlayConfig {
     }
 
     public static void save() {
-        data.x = Math.max(0, Math.min(10000, data.x));
-        data.y = Math.max(0, Math.min(10000, data.y));
+        data.xOffset = Math.max(-10000, Math.min(10000, data.xOffset));
+        data.yOffset = Math.max(-10000, Math.min(10000, data.yOffset));
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(data));
@@ -43,9 +43,9 @@ public final class CompassOverlayConfig {
 
     public static final class Data {
         public boolean enabled = true;
-        public boolean requireCompass = true;
-        public int x = 8;
-        public int y = 8;
+        public int xOffset = 0;
+        public int yOffset = -58;
         public boolean shadow = true;
+        public boolean showBlockName = true;
     }
 }
