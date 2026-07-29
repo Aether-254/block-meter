@@ -27,14 +27,6 @@ public final class BlockMeterConfigScreen {
             .setDefaultValue(true).setSaveConsumer(value -> config.enabled = value).build());
         category.addEntry(entries.startBooleanToggle(Component.literal("Show block name"), config.showBlockName)
             .setDefaultValue(true).setSaveConsumer(value -> config.showBlockName = value).build());
-        category.addEntry(entries.startIntField(Component.literal("Horizontal offset"), config.xOffset)
-            .setDefaultValue(0).setMin(-10000).setMax(10000)
-            .setSaveConsumer(value -> config.xOffset = value).build());
-        category.addEntry(entries.startIntField(Component.literal("Vertical offset"), config.yOffset)
-            .setDefaultValue(-58).setMin(-10000).setMax(10000)
-            .setSaveConsumer(value -> config.yOffset = value).build());
-        category.addEntry(entries.startBooleanToggle(Component.literal("Text shadow"), config.shadow)
-            .setDefaultValue(true).setSaveConsumer(value -> config.shadow = value).build());
         builder.setSavingRunnable(BlockMeterConfig::save);
         return builder.build();
     }

@@ -2,23 +2,26 @@ package awa.Aether_254.block_meter.client;
 
 import awa.Aether_254.block_meter.BlockMeterConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 public final class BlockMeterClient {
+    private static int ticks;
+
     private BlockMeterClient() {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(BlockMeterClient::render);
+        NeoForge.EVENT_BUS.addListener(BlockMeterClient::tick);
     }
 
-    private static void render(RenderGuiEvent.Post event) {
+    private static void tick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         BlockMeterConfig.Data config = BlockMeterConfig.get();
-        if (!config.enabled || minecraft.player == null || minecraft.options.hideGui)
+        if (!config.enabled || minecraft.player == null || ++ticks % 10 != 0)
             return;
         ItemStack held = minecraft.player.getMainHandItem();
         if (!(held.getItem() instanceof BlockItem))
@@ -29,8 +32,6 @@ public final class BlockMeterClient {
             if (ItemStack.isSameItem(stack, held))
                 count += stack.getCount();
         String text = config.showBlockName ? held.getHoverName().getString() + ": " + count : Integer.toString(count);
-        int x = (event.getGuiGraphics().guiWidth() - minecraft.font.width(text)) / 2 + config.xOffset;
-        int y = event.getGuiGraphics().guiHeight() + config.yOffset;
-        event.getGuiGraphics().drawString(minecraft.font, text, x, y, 0xFFFFFFFF, config.shadow);
+        minecraft.player.displayClientMessage(Component.literal(text), true);
     }
 }

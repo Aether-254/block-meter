@@ -32,8 +32,6 @@ public final class BlockMeterConfig {
     }
 
     public static void save() {
-        data.xOffset = Math.max(-10000, Math.min(10000, data.xOffset));
-        data.yOffset = Math.max(-10000, Math.min(10000, data.yOffset));
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(data));
@@ -43,9 +41,6 @@ public final class BlockMeterConfig {
 
     public static final class Data {
         public boolean enabled = true;
-        public int xOffset = 0;
-        public int yOffset = -58;
-        public boolean shadow = true;
         public boolean showBlockName = true;
     }
 }
